@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório Gráfico - Orçamento EBC</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- FontAwesome para Ícones -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f4f6f9;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .navbar {
+            box-shadow: 0 2px 4px rgba(0,0,0,.08);
+        }
+        .card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,.05);
+            transition: transform 0.2s ease-in-out;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        .bg-light-primary { background-color: #e0e8ff; color: #4361ee; }
+        .bg-light-success { background-color: #e0f8e9; color: #2ecc71; }
+        .bg-light-warning { background-color: #fff4e5; color: #f39c12; }
+        .bg-light-danger { background-color: #fce4e4; color: #e74c3c; }
+        
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="fa-solid fa-chart-pie me-2"></i> Relatório de Orçamento: Contratação do EBC
+            </a>
+            <span class="navbar-text text-light">
+                <i class="fa-solid fa-location-dot me-1"></i> São Luís - MA
+            </span>
+        </div>
+    </nav>
+
+    <div class="container-fluid px-4 mb-5">
+        
+        <!-- KPIs Section -->
+        <div class="row g-4 mb-4">
+            <!-- KPI 1 -->
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="card p-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-1 fs-6">Média por Publicação</p>
+                            <h4 class="mb-0 fw-bold text-dark">R$ 829,36</h4>
+                        </div>
+                        <div class="icon-box bg-light-primary">
+                            <i class="fa-solid fa-file-invoice-dollar"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- KPI 2 -->
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="card p-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-1 fs-6">Publicações por Ano</p>
+                            <h4 class="mb-0 fw-bold text-dark">70</h4>
+                        </div>
+                        <div class="icon-box bg-light-warning">
+                            <i class="fa-solid fa-calendar-days"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- KPI 3 -->
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="card p-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-1 fs-6">Valor Total (1 Ano)</p>
+                            <h4 class="mb-0 fw-bold text-dark">R$ 58.055,20</h4>
+                        </div>
+                        <div class="icon-box bg-light-success">
+                            <i class="fa-solid fa-money-bill-trend-up"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- KPI 4 -->
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="card p-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-1 fs-6">Valor Projetado (5 Anos)</p>
+                            <h4 class="mb-0 fw-bold text-dark">R$ 3.483.312,00</h4>
+                        </div>
+                        <div class="icon-box bg-light-danger">
+                            <i class="fa-solid fa-vault"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="row g-4 mb-4">
+            <!-- Gráfico de Barras: Valores -->
+            <div class="col-12 col-lg-7">
+                <div class="card h-100 p-4">
+                    <h5 class="card-title fw-bold text-secondary mb-3">Valor de Tabela por Veículo (R$)</h5>
+                    <div class="chart-container">
+                        <canvas id="chartValores"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Gráfico de Rosca: Descontos -->
+            <div class="col-12 col-lg-5">
+                <div class="card h-100 p-4">
+                    <h5 class="card-title fw-bold text-secondary mb-3">Desconto Oferecido (%)</h5>
+                    <div class="chart-container">
+                        <canvas id="chartDescontos"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data Table Section -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card p-4">
+                    <h5 class="card-title fw-bold text-secondary mb-3">Detalhamento por Veículo (São Luís - MA)</h5>
+                    <div class="table-responsive">
+                        <table class="table table-hover table-bordered align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Nome do Veículo</th>
+                                    <th>Valor (R$)</th>
+                                    <th>Desconto (%)</th>
+                                    <th>Valor Final Estimado (pós-desconto)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><i class="fa-regular fa-newspaper text-primary me-2"></i> Atos e Fatos</td>
+                                    <td>R$ 707,84</td>
+                                    <td><span class="badge bg-success">60%</span></td>
+                                    <td>R$ 283,13</td>
+                                </tr>
+                                <tr>
+                                    <td><i class="fa-regular fa-newspaper text-primary me-2"></i> O Imparcial</td>
+                                    <td>R$ 1.108,80</td>
+                                    <td><span class="badge bg-success">78%</span></td>
+                                    <td>R$ 243,93</td>
+                                </tr>
+                                <tr>
+                                    <td><i class="fa-regular fa-newspaper text-primary me-2"></i> Pequeno</td>
+                                    <td>R$ 700,80</td>
+                                    <td><span class="badge bg-warning text-dark">40%</span></td>
+                                    <td>R$ 420,48</td>
+                                </tr>
+                                <tr>
+                                    <td><i class="fa-solid fa-globe text-primary me-2"></i> Site Imirante / O Estado Digital</td>
+                                    <td>R$ 800,00</td>
+                                    <td><span class="badge bg-secondary">0%</span></td>
+                                    <td>R$ 800,00</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Scripts dos Gráficos -->
+    <script>
+        // Dados extraídos da planilha
+        const veiculos = [
+            'Atos e Fatos', 
+            'O Imparcial', 
+            'Pequeno', 
+            'Site Imirante / O Estado Digital'
+        ];
+        
+        const valores = [707.84, 1108.80, 700.80, 800.00];
+        const descontos = [60, 78, 40, 0];
+
+        // Configuração de cores
+        const barColors = [
+            'rgba(67, 97, 238, 0.7)',  // Azul
+            'rgba(46, 204, 113, 0.7)', // Verde
+            'rgba(243, 156, 18, 0.7)', // Laranja
+            'rgba(231, 76, 60, 0.7)'   // Vermelho
+        ];
+        const borderColors = [
+            'rgba(67, 97, 238, 1)',
+            'rgba(46, 204, 113, 1)',
+            'rgba(243, 156, 18, 1)',
+            'rgba(231, 76, 60, 1)'
+        ];
+
+        // Gráfico 1: Valores (Bar Chart)
+        const ctxValores = document.getElementById('chartValores').getContext('2d');
+        new Chart(ctxValores, {
+            type: 'bar',
+            data: {
+                labels: veiculos,
+                datasets: [{
+                    label: 'Valor Cobrado (R$)',
+                    data: valores,
+                    backgroundColor: barColors,
+                    borderColor: borderColors,
+                    borderWidth: 1,
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label) { label += ': '; }
+                                if (context.parsed.y !== null) {
+                                    label += new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(context.parsed.y);
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return 'R$ ' + value;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Gráfico 2: Descontos (Doughnut Chart)
+        const ctxDescontos = document.getElementById('chartDescontos').getContext('2d');
+        new Chart(ctxDescontos, {
+            type: 'doughnut',
+            data: {
+                labels: veiculos,
+                datasets: [{
+                    label: 'Desconto (%)',
+                    data: descontos,
+                    backgroundColor: barColors,
+                    borderColor: '#ffffff',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: {
+                            boxWidth: 12
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.label || '';
+                                if (label) { label += ': '; }
+                                if (context.parsed !== null) {
+                                    label += context.parsed + '%';
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                },
+                cutout: '65%'
+            }
+        });
+    </script>
+</body>
+</html>
