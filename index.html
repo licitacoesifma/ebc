@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Relatório Gráfico - Orçamento EBC</title>
+    <title>Relatório Gráfico - Orçamento EBC (Corrigido)</title>
     
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -47,17 +47,51 @@
             height: 300px;
             width: 100%;
         }
+
+        /* Regras para Impressão (Ctrl+P) / Salvar como PDF */
+        @media print {
+            body { background-color: white; }
+            .navbar, .btn-print, .shadow-sm, .shadow {
+                box-shadow: none !important;
+            }
+            .navbar {
+                background-color: transparent !important;
+                color: black !important;
+                border-bottom: 2px solid #0d6efd;
+            }
+            .navbar-text { color: black !important; }
+            .btn-print { display: none !important; }
+            .card {
+                border: 1px solid #ddd !important;
+                break-inside: avoid;
+            }
+            .card:hover { transform: none; }
+            .container-fluid { width: 100% !important; max-width: 100% !important; padding: 0 !important; }
+            .col-xl-3 { width: 25% !important; float: left; }
+            .col-lg-7 { width: 58% !important; float: left; }
+            .col-lg-5 { width: 41% !important; float: left; margin-left: 1%; }
+            .row { display: block; width: 100%; clear: both; }
+            .chart-container { height: 250px !important; }
+        }
     </style>
 </head>
 <body>
 
     <!-- Header -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4 print-header">
         <div class="container-fluid">
             <a class="navbar-brand fw-bold" href="#">
-                <i class="fa-solid fa-chart-pie me-2"></i> Relatório de Orçamento: Contratação do EBC
+                <i class="fa-solid fa-chart-pie me-2 text-white"></i> 
+                <span class="text-white">Relatório de Orçamento: Contratação do EBC</span>
             </a>
-           
+            <div class="d-flex align-items-center">
+                <span class="navbar-text text-light me-4">
+                   Reitoria/IFMA
+                </span>
+                <button onclick="window.print()" class="btn btn-light btn-sm btn-print fw-bold">
+                    <i class="fa-solid fa-print me-1"></i> Imprimir / PDF
+                </button>
+            </div>
         </div>
     </nav>
 
@@ -67,7 +101,7 @@
         <div class="row g-4 mb-4">
             <!-- KPI 1 -->
             <div class="col-12 col-sm-6 col-xl-3">
-                <div class="card p-3">
+                <div class="card p-3 h-100">
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
                             <p class="text-muted mb-1 fs-6">Média por Publicação</p>
@@ -81,7 +115,7 @@
             </div>
             <!-- KPI 2 -->
             <div class="col-12 col-sm-6 col-xl-3">
-                <div class="card p-3">
+                <div class="card p-3 h-100">
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
                             <p class="text-muted mb-1 fs-6">Publicações por Ano</p>
@@ -95,7 +129,7 @@
             </div>
             <!-- KPI 3 -->
             <div class="col-12 col-sm-6 col-xl-3">
-                <div class="card p-3">
+                <div class="card p-3 h-100">
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
                             <p class="text-muted mb-1 fs-6">Valor Total (1 Ano)</p>
@@ -107,13 +141,14 @@
                     </div>
                 </div>
             </div>
-            <!-- KPI 4 -->
+            <!-- KPI 4 (CORRIGIDO) -->
             <div class="col-12 col-sm-6 col-xl-3">
-                <div class="card p-3">
+                <div class="card p-3 h-100 border border-danger">
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
-                            <p class="text-muted mb-1 fs-6">Valor Projetado (5 Anos)</p>
-                            <h4 class="mb-0 fw-bold text-dark">R$ 3.483.312,00</h4>
+                            <p class="text-danger mb-1 fs-6 fw-bold">Valor Projetado (5 Anos)</p>
+                            <h4 class="mb-0 fw-bold text-danger">R$ 290.276,00</h4>
+                            <small class="text-muted" style="font-size: 0.7rem;">(5 x R$ 58.055,20)</small>
                         </div>
                         <div class="icon-box bg-light-danger">
                             <i class="fa-solid fa-vault"></i>
@@ -156,9 +191,9 @@
                             <thead class="table-light">
                                 <tr>
                                     <th>Nome do Veículo</th>
-                                    <th>Valor (R$)</th>
+                                    <th>Valor de Tabela (R$)</th>
                                     <th>Desconto (%)</th>
-                                    <th>Valor Final Estimado (pós-desconto)</th>
+                                    <th>Valor Final (Pós-desconto)</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -166,25 +201,25 @@
                                     <td><i class="fa-regular fa-newspaper text-primary me-2"></i> Atos e Fatos</td>
                                     <td>R$ 707,84</td>
                                     <td><span class="badge bg-success">60%</span></td>
-                                    <td>R$ 283,13</td>
+                                    <td class="fw-bold">R$ 283,14</td>
                                 </tr>
                                 <tr>
                                     <td><i class="fa-regular fa-newspaper text-primary me-2"></i> O Imparcial</td>
                                     <td>R$ 1.108,80</td>
                                     <td><span class="badge bg-success">78%</span></td>
-                                    <td>R$ 243,93</td>
+                                    <td class="fw-bold">R$ 243,94</td>
                                 </tr>
                                 <tr>
                                     <td><i class="fa-regular fa-newspaper text-primary me-2"></i> Pequeno</td>
                                     <td>R$ 700,80</td>
                                     <td><span class="badge bg-warning text-dark">40%</span></td>
-                                    <td>R$ 420,48</td>
+                                    <td class="fw-bold">R$ 420,48</td>
                                 </tr>
                                 <tr>
                                     <td><i class="fa-solid fa-globe text-primary me-2"></i> Site Imirante / O Estado Digital</td>
                                     <td>R$ 800,00</td>
                                     <td><span class="badge bg-secondary">0%</span></td>
-                                    <td>R$ 800,00</td>
+                                    <td class="fw-bold">R$ 800,00</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -203,12 +238,12 @@
 
     <!-- Scripts dos Gráficos -->
     <script>
-        // Dados extraídos da planilha
+        // Dados extraídos e calculados
         const veiculos = [
             'Atos e Fatos', 
             'O Imparcial', 
             'Pequeno', 
-            'Site Imirante / O Estado Digital'
+            'Site Imirante'
         ];
         
         const valores = [707.84, 1108.80, 700.80, 800.00];
@@ -294,9 +329,7 @@
                 plugins: {
                     legend: {
                         position: 'right',
-                        labels: {
-                            boxWidth: 12
-                        }
+                        labels: { boxWidth: 12 }
                     },
                     tooltip: {
                         callbacks: {
